@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>هدية ماما</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7efe6;--card:#fffaf3;--ink:#5a4636;--rose:#e9c9c6;--choc:#8a5a44;--line:#ead9c6;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#2a2019;--card:#f6ebdc;--ink:#4d3a28;--line:#cdb79c}
+}
+:root[data-theme="dark"]{--bg:#2a2019;--card:#f6ebdc;--ink:#4d3a28;--line:#cdb79c}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;overflow:hidden}
+body.scroll{overflow-y:auto}
+.ov{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--bg);transition:opacity .6s ease,visibility .6s ease}
+.ov.off{opacity:0;visibility:hidden;pointer-events:none}
+.envl{width:min(230px,60vw);height:92px;margin:0 auto 26px;background:linear-gradient(135deg,#e8d5b8 50%,transparent 50%) left/50% 100% no-repeat,linear-gradient(225deg,#e8d5b8 50%,transparent 50%) right/50% 100% no-repeat;clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 6px 8px rgba(120,90,50,.25))}
+.cap{font-size:.62rem;letter-spacing:.3em;opacity:.65;margin:0}
+.pw{width:min(260px,76vw);padding:11px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);text-align:center;font:600 1rem Cairo,sans-serif;color:var(--ink);letter-spacing:.1em;text-transform:uppercase;margin-top:12px}
+.unl{margin-top:14px;border:0;border-radius:999px;padding:11px 30px;color:#fff;font:700 .95rem Cairo,sans-serif;background:linear-gradient(#c24a58,#9c2c3b);box-shadow:0 6px 14px rgba(156,44,59,.35);cursor:pointer}
+#err{min-height:1.3em;margin:8px 0 0;font-size:.85rem;color:#b23a48}
+#fl{padding:0;background:#f6ecdf}
+#fl canvas{width:100%;height:100%;display:block}
+#ms{background:var(--card);margin:0}
+.em{font-size:2.6rem;margin:0 0 28px}
+#tx{font-size:1.25rem;line-height:2.1;min-height:8em;max-width:300px;margin:0}
+.nx{margin-top:14px;border:1.5px solid var(--line);border-radius:999px;padding:9px 26px;background:var(--rose);color:var(--ink);font:600 .95rem Cairo,sans-serif;opacity:0;transition:opacity .5s;cursor:pointer}
+.nx.on{opacity:1}
+.hero{position:relative;height:78vh;overflow:hidden;background:#d8c4a8;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.hero img,.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pill{display:inline-block;padding:8px 22px;border-radius:999px;background:rgba(255,250,243,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.6);font-weight:600;color:#5a4636}
+.hero .pill{position:absolute;left:50%;bottom:22%;transform:translateX(-50%)}
+.slot{cursor:pointer;display:grid;place-items:center;font-size:.95rem;opacity:.9;background:linear-gradient(#f1e2cd,#e3cfb2);color:#8a6a48;padding:12px;text-align:center}
+.feed{padding:6px 16px 130px;display:flex;flex-direction:column;gap:26px;align-items:center}
+.cd{width:min(370px,100%);background:var(--card);border-radius:18px;padding:10px 10px 8px;box-shadow:0 8px 22px rgba(110,80,50,.16);text-align:center}
+.ph{aspect-ratio:4/5;border-radius:12px;overflow:hidden}
+.cd p{margin:9px 0 3px;font-size:.95rem}
+.glass{width:min(360px,100%);min-height:260px;border-radius:22px;padding:28px 22px;background:rgba(255,250,243,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 24px rgba(110,80,50,.15);display:flex;flex-direction:column;gap:30px;justify-content:center;color:#5a4636}
+.glass span{font-size:1.05rem}
+.mem{border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:11px 28px;background:rgba(255,250,243,.7);color:#5a4636;font:700 1rem Cairo,sans-serif;box-shadow:0 5px 14px rgba(110,80,50,.18);cursor:pointer}
+.lv{font:600 1.8rem 'Dancing Script',cursive;color:#c78a92}
+.h{position:fixed;top:-30px;z-index:5;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(300deg)}}
+#pl{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:10;display:none;align-items:center;gap:10px;padding:9px 12px;border-radius:20px;background:rgba(255,246,238,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 22px rgba(90,60,30,.22);color:#5a4636;direction:ltr}
+#pl.on{display:flex}
+.disc{width:42px;height:42px;border-radius:50%;flex:none;background:radial-gradient(#e9c9c6 30%,#8a5a44 32% 36%,#c99a7e 38%);display:grid;place-items:center;font-size:.9rem;cursor:pointer}
+.disc.spin{animation:sp 6s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.mid{flex:1;min-width:0;direction:rtl}
+.nm{font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.bar{height:4px;border-radius:4px;background:#ead6c6;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#d9a0a6}
+.cb{border:0;background:none;font-size:1rem;color:#5a4636;padding:6px;cursor:pointer}
+.cb.pp{width:34px;height:34px;border-radius:50%;background:var(--rose)}
+</style>
+</head>
+<body>
+
+<div class="ov" id="lock">
+  <div class="envl"></div>
+  <span style="font-size:1.3rem">🔒</span>
+  <p class="cap">ENTER THE SECRET WORD</p>
+  <input class="pw" id="pw" type="text" autocomplete="off" placeholder="• password •">
+  <p id="err"></p>
+  <button type="button" class="unl" id="unl">💗 Unlock 💗</button>
+</div>
+
+<div class="ov off" id="fl"><canvas id="cv"></canvas></div>
+
+<div class="ov off" id="ms">
+  <p class="em" id="em"></p>
+  <p id="tx"></p>
+  <button type="button" class="nx" id="nx">next →</button>
+</div>
+
+<div class="hero" id="hero">
+  <div class="slot" style="height:100%" data-i="0">＋ اضغطي لإضافة صورة</div>
+  <span class="pill" id="p0"></span>
+</div>
+
+<div class="feed" id="feed"></div>
+
+<div id="pl">
+  <div class="disc" id="disc">🎵</div>
+  <div class="mid">
+    <div class="nm" id="nm">اضغط لاختيار الأغنية</div>
+    <div class="bar"><i id="pg"></i></div>
+  </div>
+  <button type="button" class="cb" id="pv" title="البداية">⏮</button>
+  <button type="button" class="cb pp" id="pp" title="تشغيل/إيقاف">▶</button>
+  <button type="button" class="cb" id="nt" title="تقديم 10 ثوان">⏭</button>
+</div>
+
+<input type="file" id="pf" accept="image/*" hidden>
+<input type="file" id="sf" accept="audio/*" hidden>
+<audio id="au" loop preload="metadata"></audio>
+
+<script>
+// ===== عدّل هنا =====
+var CFG = {
+  secret: "MY MOM",
+  pages: [
+    ["😍", "كل سنة وانتي طيبة يا ماما، حبيت أعمل لك هدية مختلفة المرة دي"],
+    ["🥹", "قبل أي حاجة عايزك تعرفي إني بحبك أوي، وإنك أغلى حاجة في حياتي"],
+    ["🤍", "وجهزت لك شوية صور من ذكرياتنا الحلوة، اتفرجي عليها"]
+  ],
+  captions: ["بحبك يا ماما 💕", "أحلى يوم معاكي", "فاكرة اليوم ده؟", "دايماً جنبي", "ذكرى مش هتتنسي", "وعايزين نعمل صور كتير كمان 😂"],
+  final: ["بحبك أوي", "ربنا يخليكي ليا", "وكل سنة وانتي طيبة 🎂"],
+  photos: ["photo1.jpg", "photo2.jpg", "photo3.jpg", "photo4.jpg", "photo5.jpg", "photo6.jpg"],
+  song: "song.m4a",
+  songName: "حبيبي بعيني لك دمعة"
+};
+// ====================
+
+var $ = function(i){ return document.getElementById(i); };
+var norm = function(s){ return String(s || "").replace(/\s+/g, "").toUpperCase(); };
+var cur = null;
+var au = $("au");
+
+try {
+  if ($("p0")) $("p0").textContent = (CFG.captions && CFG.captions[0]) || "";
+
+  for (var i = 1; i < 6; i++){
+    var cd = document.createElement("div");
+    cd.className = "cd";
+    if (i === 1){
+      var pl = document.createElement("span");
+      pl.className = "pill";
+      pl.style.marginBottom = "10px";
+      pl.textContent = "📅 ذكرياتنا";
+      cd.appendChild(pl);
+    }
+    var ph = document.createElement("div");
+    ph.className = "ph";
+    var sl = document.createElement("div");
+    sl.className = "slot";
+    sl.style.height = "100%";
+    sl.dataset.i = i;
+    sl.textContent = "＋ اضغطي لإضافة صورة";
+    ph.appendChild(sl);
+    cd.appendChild(ph);
+    var p = document.createElement("p");
+    p.textContent = (CFG.captions && CFG.captions[i]) || "";
+    cd.appendChild(p);
+    $("feed").appendChild(cd);
+  }
+
+  var g = document.createElement("div");
+  g.className = "glass";
+  (CFG.final || []).forEach(function(t){
+    var s = document.createElement("span");
+    s.textContent = t;
+    g.appendChild(s);
+  });
+  $("feed").appendChild(g);
+
+  var mb = document.createElement("button");
+  mb.type = "button";
+  mb.className = "mem";
+  mb.textContent = "🔄 memories";
+  mb.onclick = function(){ window.scrollTo({ top: 0, behavior: "smooth" }); };
+  $("feed").appendChild(mb);
+
+  var lv = document.createElement("div");
+  lv.className = "lv";
+  lv.textContent = "💗 Lovely 💗";
+  $("feed").appendChild(lv);
+} catch (e) {
+  console.error("Error building gallery:", e);
+}
+
+function putPhoto(t, src){
+  if (!t || !src) return;
+  var prevText = t.textContent;
+  t.textContent = "";
+  t.style.background = "none";
+  t.style.display = "block";
+  t.classList.remove("slot");
+
+  var im = new Image();
+  im.alt = "صورة";
+  im.onerror = function(){
+    im.remove();
+    t.textContent = prevText || "＋ اضغطي لإضافة صورة";
+    t.style.background = "";
+    t.style.display = "";
+    t.classList.add("slot");
+  };
+  im.src = src;
+  t.appendChild(im);
+}
+
+if (Array.isArray(CFG.photos)){
+  CFG.photos.forEach(function(src, idx){
+    if (!src) return;
+    var t = document.querySelector('.slot[data-i="' + idx + '"]');
+    if (t) putPhoto(t, src);
+  });
+}
+
+document.addEventListener("click", function(e){
+  var s = e.target && e.target.closest ? e.target.closest(".slot") : null;
+  if (s){
+    cur = s;
+    $("pf").click();
+  }
+});
+
+$("pf").onchange = function(){
+  var f = this.files && this.files[0];
+  if (!f || !cur) return;
+  var r = new FileReader();
+  var t = cur;
+  r.onload = function(){ putPhoto(t, r.result); };
+  r.readAsDataURL(f);
+  this.value = "";
+};
+
+function flowers(){
+  try {
+    var c = $("cv");
+    if (!c) return;
+    c.width = window.innerWidth || 360;
+    c.height = window.innerHeight || 640;
+    var x = c.getContext("2d");
+    x.fillStyle = "#f6ecdf";
+    x.fillRect(0, 0, c.width, c.height);
+    var cols = ["#d96aa0", "#e58fb8", "#f2b7cf", "#fbeee6", "#f6dccb"];
+    for (var n = 0; n < 90; n++){
+      var cx = Math.random() * c.width;
+      var cy = Math.random() * c.height;
+      var R = 34 + Math.random() * 46;
+      for (var L = 0; L < 3; L++){
+        var rr = R * (1 - L * 0.3);
+        var k = 7 + L;
+        x.fillStyle = cols[(n + L * 2 + (Math.random() * 2 | 0)) % 5];
+        for (var q = 0; q < k; q++){
+          var a = q / k * Math.PI * 2 + L * 0.4;
+          x.beginPath();
+          x.ellipse(cx + Math.cos(a) * rr * 0.55, cy + Math.sin(a) * rr * 0.55, rr * 0.5, rr * 0.38, a, 0, Math.PI * 2);
+          x.fill();
+        }
+      }
+      x.fillStyle = "#e9b43c";
+      x.beginPath();
+      x.arc(cx, cy, R * 0.1, 0, Math.PI * 2);
+      x.fill();
+    }
+  } catch (e) {
+    console.error("Flowers error:", e);
+  }
+}
+
+var step = 0;
+var typeTimer = null;
+
+function openMemories(){
+  clearInterval(typeTimer);
+  $("ms").classList.add("off");
+  $("fl").classList.add("off");
+  $("lock").classList.add("off");
+  document.body.classList.add("scroll");
+  window.scrollTo(0, 0);
+  startHearts();
+}
+
+function typeText(t, done){
+  clearInterval(typeTimer);
+  var el = $("tx");
+  var str = String(t || "");
+  var i = 0;
+  el.textContent = "";
+  typeTimer = setInterval(function(){
+    el.textContent = str.slice(0, ++i);
+    if (i >= str.length){
+      clearInterval(typeTimer);
+      if (typeof done === "function") done();
+    }
+  }, 50);
+}
+
+function showPage(){
+  var pages = CFG.pages || [];
+  if (!pages.length){
+    openMemories();
+    return;
+  }
+  var p = pages[step] || ["🤍", ""];
+  $("em").textContent = p[0] || "";
+  $("nx").classList.remove("on");
+  $("nx").textContent = step === pages.length - 1 ? "افتحي الذكريات ←" : "next →";
+  typeText(p[1] || "", function(){
+    $("nx").classList.add("on");
+  });
+}
+
+$("nx").onclick = function(){
+  if (!this.classList.contains("on")) return;
+  if (++step < (CFG.pages || []).length){
+    showPage();
+  } else {
+    openMemories();
+  }
+};
+
+var hi = null;
+function startHearts(){
+  if (hi) return;
+  hi = setInterval(function(){
+    var h = document.createElement("span");
+    h.className = "h";
+    h.textContent = ["🤎", "🤎", "🤎", "💗"][Math.random() * 4 | 0];
+    h.style.left = (Math.random() * 96) + "vw";
+    h.style.fontSize = (14 + Math.random() * 20) + "px";
+    h.style.animationDuration = (5 + Math.random() * 5) + "s";
+    h.style.opacity = "0.85";
+    document.body.appendChild(h);
+    setTimeout(function(){ h.remove(); }, 10500);
+  }, 420);
+}
+
+function tryOpen(){
+  if (norm($("pw").value) !== norm(CFG.secret)){
+    $("err").textContent = "كلمة السر غلط، جربي تاني";
+    return;
+  }
+  $("err").textContent = "";
+  $("pw").blur();
+  $("lock").classList.add("off");
+  flowers();
+  $("fl").classList.remove("off");
+  $("pl").classList.add("on");
+
+  if (au && au.src){
+    var playPromise = au.play();
+    if (playPromise && typeof playPromise.catch === "function"){
+      playPromise.catch(function(){});
+    }
+  }
+
+  setTimeout(function(){
+    $("fl").classList.add("off");
+    if (CFG.pages && CFG.pages.length){
+      $("ms").classList.remove("off");
+      step = 0;
+      showPage();
+    } else {
+      openMemories();
+    }
+  }, 2200);
+}
+
+$("unl").onclick = tryOpen;
+$("pw").onkeydown = function(e){
+  if (e.key === "Enter") tryOpen();
+};
+
+if (CFG.song){
+  au.src = CFG.song;
+}
+$("nm").textContent = CFG.songName || "اضغط لاختيار الأغنية";
+
+function ui(){
+  var on = au && !au.paused;
+  $("pp").textContent = on ? "⏸" : "▶";
+  $("disc").classList.toggle("spin", on);
+}
+
+$("nm").onclick = $("disc").onclick = function(){
+  $("sf").click();
+};
+
+$("sf").onchange = function(){
+  var f = this.files && this.files[0];
+  if (!f) return;
+  au.src = URL.createObjectURL(f);
+  $("nm").textContent = f.name.replace(/\.[^.]+$/, "");
+  var p = au.play();
+  if (p && typeof p.catch === "function") p.catch(function(){});
+};
+
+$("pp").onclick = function(){
+  if (!au.src) return $("sf").click();
+  if (au.paused){
+    var p = au.play();
+    if (p && typeof p.catch === "function") p.catch(function(){});
+  } else {
+    au.pause();
+  }
+};
+
+$("pv").onclick = function(){
+  au.currentTime = 0;
+};
+
+$("nt").onclick = function(){
+  if (au.duration){
+    au.currentTime = Math.min(au.duration - 1, au.currentTime + 10);
+  }
+};
+
+au.onplay = au.onpause = ui;
+au.onerror = function(){
+  ui();
+};
+au.ontimeupdate = function(){
+  $("pg").style.width = (au.duration ? (au.currentTime / au.duration) * 100 : 0) + "%";
+};
+</script>
+</body>
+</html>
